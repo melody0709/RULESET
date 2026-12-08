@@ -40,7 +40,7 @@ https://raw.githubusercontent.com/melody0709/RULESET/refs/heads/main/<路径>/<�
 
 | 表 | 指向组 | 位置 | 条数 | 用途 |
 |---|---|---|---|---|
-| `DIRECT/ruleset_self_DIRECT.yaml` | `DIRECT` | 第 26 条 | **72** | 强制直连：SRC-IP `10.10.10.70/26` 整段设备（**用户自设的有意设计，勿动勿再复查**）、~~IPTV / 直播源~~（2026-10-22 迁至 `IPTV/` 表，`eztv.vip` 实测为 EZTV BT 站非直播源、留守本表）、jsdelivr·ghproxy、面板域名、国内模型/镜像站、国行 Steam（`steamchina.net`）、NTP 对时（`ntp.org` / `time.windows.com` / `time.apple.com`）、Epic 下载 CDN、**国产 AI 保活（2026-09-14 +7：`kimi.ai` `moonshot.ai` `siliconflow.com` `stepfun.com` `01.ai` `wanzhi.com` `lingyiwanwu.com`）**。**2026-10-04 +5 WorkBuddy & CodeBuddy**（腾讯 AI 智能体/代码套件加固直连：`workbuddy.cn` `codebuddy.cn` `tencentbuddy.com` `workbuddy.link` `tcsdk.com`）。**含宽匹配**：`DOMAIN-KEYWORD,wogg` `360zy` `libvio` `argotunnel`、`DST-PORT,7844`。**2026-09-14 +10 面板域**（补 `geosite:private` 未收录）：`yacd.metacubex.one` `metacubexd.pages.dev` `metacubex.github.io` `zephyruso.github.io` `dash.sing-box.app` `sing-box-dashboard.sagernet.org` `board.zash.run.place` `p.to` `acl4.ssr` `wifi.cmcc` |
+| `DIRECT/ruleset_self_DIRECT.yaml` | `DIRECT` | 第 26 条 | **77** | 强制直连：SRC-IP `10.10.10.70/26` 整段设备（**用户自设的有意设计，勿动勿再复查**）、~~IPTV / 直播源~~（2026-10-22 迁至 `IPTV/` 表，`eztv.vip` 实测为 EZTV BT 站非直播源、留守本表）、jsdelivr·ghproxy、面板域名、国内模型/镜像站、国行 Steam（`steamchina.net`）、NTP 对时（`ntp.org` / `time.windows.com` / `time.apple.com`）、Epic 下载 CDN、**国产 AI 保活（2026-09-14 +7：`kimi.ai` `moonshot.ai` `siliconflow.com` `stepfun.com` `01.ai` `wanzhi.com` `lingyiwanwu.com`）**。**2026-10-04 +5 WorkBuddy & CodeBuddy**（腾讯 AI 智能体/代码套件加固直连：`workbuddy.cn` `codebuddy.cn` `tencentbuddy.com` `workbuddy.link` `tcsdk.com`）。**含宽匹配**：`DOMAIN-KEYWORD,wogg` `360zy` `libvio` `argotunnel`、`DST-PORT,7844`。**2026-09-14 +10 面板域**（补 `geosite:private` 未收录）：`yacd.metacubex.one` `metacubexd.pages.dev` `metacubex.github.io` `zephyruso.github.io` `dash.sing-box.app` `sing-box-dashboard.sagernet.org` `board.zash.run.place` `p.to` `acl4.ssr` `wifi.cmcc`。**2026-12-08 +5 央视频网关漏网**（解析 GeoSite.dat 全量核对 ysp-live v20261203 的 63 个域名，58 个已被 `GEOSITE,cn` 覆盖，仅补 5 个无归属且实测解析为 fake-ip、`GEOIP,CN` 兜底失效的）：`qqlive.com` `hwcdn.net` `epg.zsdc.eu.org` `epg.pw` `garysclub.sharewithyou.dpdns.org` |
 | `AI/ruleset_self_AI_bulk.yaml` | `🔰US` | 第 27 条 | 7 | AI 大流量下载（HuggingFace / Colab / Civitai / Ollama registry）→ 机场，**必须早于 `ruleset_self_AI`**，否则会退回 AI 落地（300G/月 配额） |
 | `AI/ruleset_self_AI.yaml` | `🅰️AI` | 第 29 条 | **50** | AI 主域（Claude / Cursor / xAI / Gemini 入口 / Perplexity / OpenRouter …）+ AI 编程 CLI（OpenCode / CommandCode / models.dev，2026-09-13 实测 21 份公共表零收录）+ **AI 边界 / 遥测 / 外挂服务（2026-09-26 +14，见下）**。`colab.*` 与 `huggingface.co` / `hf.co` 与 `AI_bulk` **有意重复**（本表被单独引用时语义才完整），勿按"重复项"删 |
 | `nas&tv/ruleset_self_nas&tv.yaml` | `⚓️nas&tv` | 第 33 条 | 1 | 按 SRC-IP 把 `10.10.10.189` 的流量交给 NAS/TV 专用出口 |
@@ -57,6 +57,26 @@ https://raw.githubusercontent.com/melody0709/RULESET/refs/heads/main/<路径>/<�
 > **2026-09-26 追加**：`AI` 47 → **50**（+3，Claude 风控 / 埋点：Sift / Segment），其余 8 表不变；`rules:` 顺序未动。
 > **2026-10-22 实测**：`DIRECT` 81 → **72**（IPTV 段 9 条迁出）；新建 `IPTV` 表 **22** 条；
 > `rules:` 65 → **68**（+1 RULE-SET、+2 内联，插在原第 34 条 `miner` 之后，其后序号整体 +3）。
+> **2026-12-08 实测**：`DIRECT` 72 → **77**（+5，央视频网关 ysp-live v20261203 漏网 CDN / EPG / 台标）；`rules:` 顺序未动。
+
+### 2026-12-08 · 央视频网关漏网 CDN / EPG / 台标（`ruleset_self_DIRECT` +5）
+
+起因：ysp-live 升级到 v20261203 后，官方 `ysp.module` 的直连规则从 26 条扩到 63 条，需要确认自建 `DIRECT` 表要不要跟着补。
+
+方法：把路由器 `GeoSite.dat`（2026-12-05，md5 `ab4db19d…`）拉到本地解析，对 63 个域名逐个判定归属（full / domain / keyword / regex 四类匹配全跑），并核对规则链里所有可能抢走它们的前置规则。
+
+结论：**58 个域名已被第 10 段 `GEOSITE,cn,DIRECT` 覆盖，无需加**；且无任一域名命中 `geolocation-!cn` / `category-media` / `media.mrs` / `mediaip` / `games-cn`，前置规则抢不走。**只有 5 个在 geosite 里无任何归属**，且实测在网关侧解析为 fake-ip（`198.18.x`）→ 第 11 段 `GEOIP,CN` 地理兜底失效 → 必落 `MATCH,⚓️Other`（默认 `🔰US-slect` 走代理）：
+
+| 域名 | 用途 | 备注 |
+|---|---|---|
+| `qqlive.com` | 腾讯直播 CDN | 旧版 module 即有，一直漏 |
+| `hwcdn.net` | 华为 CDN | v20261203 新增 |
+| `epg.zsdc.eu.org` | 节目单（`all.m3u` 的 `url-tvg` 第一源） | |
+| `epg.pw` | 节目单（`url-tvg` 第二源） | |
+| `garysclub.sharewithyou.dpdns.org` | 全部 64 个频道的 `tvg-logo` 台标图片 | geosite 里仅 `category-ddns`，本规则链未引用 |
+
+验证：`mihomo -t` 内核自检通过（`test is successful`）；YAML `payload` 实测 77 条。
+⚠️ 全部用整域 / 精确主机，**不用 `DOMAIN-KEYWORD` 宽匹配**（`qqlive` / `hwcdn` 均为多租户 CDN）。
 
 ### 2026-09-26 · AI 边界 / 遥测 / 外挂服务（`ruleset_self_AI` +11）
 

@@ -115,3 +115,17 @@ payload:
   - DOMAIN,p.to                         # 面板短链
   - DOMAIN,acl4.ssr                     # ACL4SSR 面板/短链
   - DOMAIN,wifi.cmcc                    # 中国移动光猫/路由器管理域
+
+  # --- 央视频直播网关 ysp-live 漏网 CDN / EPG / 台标（2026-12-08 审计，+5：72 → 77）---
+  # 依据：解析路由器 GeoSite.dat（2026-12-05，md5 ab4db19d…）全量核对新版 ysp.module
+  #       （v20261203）63 个域名 —— 58 个已被第 10 段 `GEOSITE,cn,DIRECT` 覆盖，无需加；
+  #       仅以下 5 个在 geosite 里无任何归属（garysclub 那条仅 category-ddns，本规则链未引用）。
+  # ⚠️ 实测这 5 个域名在网关侧解析为 fake-ip（198.18.x）→ 第 11 段 `GEOIP,CN` 地理兜底失效，
+  #    规则匹配不上就必然落到 `MATCH,⚓️Other`（默认 🔰US-slect 走代理）：
+  #    台标 / 节目单走代理明显变慢，qqlive / hwcdn 走代理还可能 403。
+  # ⚠️ 不要用 DOMAIN-KEYWORD 宽匹配（qqlive / hwcdn 均为多租户 CDN，整域已够用）。
+  - DOMAIN-SUFFIX,qqlive.com                    # 腾讯直播 CDN（旧版 module 即有，一直漏）
+  - DOMAIN-SUFFIX,hwcdn.net                     # 华为 CDN（v20261203 新增）
+  - DOMAIN,epg.zsdc.eu.org                      # 节目单（all.m3u 的 url-tvg 第一源）
+  - DOMAIN,epg.pw                               # 节目单（url-tvg 第二源）
+  - DOMAIN,garysclub.sharewithyou.dpdns.org     # 全部 64 个频道的 tvg-logo 台标图片
