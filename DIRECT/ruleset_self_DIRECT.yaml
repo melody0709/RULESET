@@ -129,3 +129,5 @@ payload:
   - DOMAIN,epg.zsdc.eu.org                      # 节目单（all.m3u 的 url-tvg 第一源）
   - DOMAIN,epg.pw                               # 节目单（url-tvg 第二源）
   - DOMAIN,garysclub.sharewithyou.dpdns.org     # 全部 64 个频道的 tvg-logo 台标图片
+  - IP-CIDR,35.215.166.155/32,no-resolve 
+  - DOMAIN,qh.bennq.top
