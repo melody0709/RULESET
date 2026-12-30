@@ -131,3 +131,4 @@ payload:
   - DOMAIN,garysclub.sharewithyou.dpdns.org     # 全部 64 个频道的 tvg-logo 台标图片
   - IP-CIDR,35.215.166.155/32,no-resolve 
   - DOMAIN,qh.bennq.top
+  - IP-CIDR,103.118.40.39/32,no-resolve
